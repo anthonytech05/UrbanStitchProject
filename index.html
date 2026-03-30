@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanStitch Clothing</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <!-- nav starts here -->
+     <nav>
+        <div class="nav-logo" onclick="showPage('home')">UrbanStitch</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('home')" id="nav-home" class="active-link">Home</a></li>
+                <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+                <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+                <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+                <li><a onclick="showPage('admin')" id="nav-admin">Admin</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="nav-icon" onclick="toggleSearch()" title="Search">🔍</div>
+                <div class="nav-icon" onclick="openCart()" title="Cart">🛍️<span class="cart-badge" id="cartBadge" style="display:none">0</span>
+            </div>
+        </div>
+
+        <div class="menu-icon" id="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+    <!-- nav ends here -->
+
+
+    <!-- search bar -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-input-wrap">
+                <input class="search-input" id="searchInput" placeholder="Search for styles…" oninput="handleSearch(this.value)">
+                <button class="search-close" onclick="toggleSearch()">✕</button>
+            </div>
+             <div id="searchResults" style="margin-top:14px;font-size:13px;color:var(--text-light)"></div>
+        </div>
+        <!-- search ends here -->
+
+
+        <!-- section starts here -->
+         <section class="hero-section">
+            <div class="carry">
+                <div class="latest">New Collection 2026</div>
+                <h1 class="highest">Modern Fashion That Fits Your <em>Style</em></h1>
+                <p class="para">Shop the latest clothing collections online. Curated pieces that blend elegance with everyday comfort.</p>
+
+                <div class="btn">
+                    <button class="btn-scold" onclick="showPage('shop')">Shop Now</button>
+                    <button class="btn-outline" onclick="showPage('booking')">Book Order</button>
+                </div>
+
+                <div class="img-section">
+                    <img src="images/flow dress.jpeg" alt="">
+
+                    <div class="cool">
+                        <div class="hero-badge-num">500+</div>
+                        <div class="hero-badge-text">Happy Customers</div>
+                    </div>
+                </div>
+            </div>
+         </section>
+         <!-- section ends here -->
+
+
+         <!-- scroll section starts here -->
+          <section class="scroll">
+            <div class="marquee-wrap"><div class="marquee-track">
+                <span>✦ New Arrivals</span><span><em>Free Delivery Above ₦30,000</em></span>
+                <span>✦ Best Sellers</span><span><em>Premium Quality Fabrics</em></span>
+                <span>✦ Limited Stock Available</span><span><em>Order Before Stock Runs Out</em></span>
+                <span>✦ Trending Now</span><span><em>Style That Speaks</em></span>
+                <span>✦ New Arrivals</span><span><em>Free Delivery Above ₦30,000</em></span>
+                <span>✦ Best Sellers</span><span><em>Premium Quality Fabrics</em></span>
+                <span>✦ Limited Stock Available</span><span><em>Order Before Stock Runs Out</em></span>
+                <span>✦ Trending Now</span><span><em>Style That Speaks</em></span>
+            </div></div>
+          </section>
+          <!-- scroll section ends here -->
+
+
+          <!-- cloth section starts here -->
+           <section class="cloth">
+            <div class="featured-header">
+                <div><p class="section-logo">Handpicked for You</p><h2 class="section-phase">Featured <em>Products</em></h2></div>
+                    <button class="view-all" onclick="showPage('shop')">View All →</button>
+                </div>
+                <div class="products-grid"></div>
+
+                <div class="cash">
+                    <div class="group">
+                        <img src="images/midi dress.webp" alt="">
+                        <span class="color">Best Seller</span>
+
+                        <div class="page">
+                            <div class="name">Dress</div>
+                            <h5 class="font">Flowing Midi Dress</h5>
+                            <div class="naira">₦28,000 <span>₦38,000</span></div>
+                        </div>
+                        <button class="btn2">add to cart</button>
+                    </div>
+
+                    <div class="group">
+                        <img src="images/co-ord sleeve.webp" alt="">
+                        <span class="color">New Arrival</span>
+
+                        <div class="page">
+                            <div class="name">Set</div>
+                            <h5 class="font">Linen Co-ord set</h5>
+                            <div class="naira">₦35,000</div>
+                        </div>
+                        <button class="btn2">add to cart</button>
+                    </div>
+
+                    <div class="group">
+                        <img src="images/Puff blouse.jpg" alt="">
+                        <span class="color">Trending</span>
+
+                        <div class="page">
+                            <div class="name">Top</div>
+                            <h5 class="font">Puff Sleeve Blouse</h5>
+                            <div class="naira">₦18,000 <span class="old-price">₦24,000</span></div>
+                        </div>
+                        <button class="btn2">add to cart</button>
+                    </div>
+
+                    <div class="group">
+                        <img src="images/structured blazer.webp" alt="">
+                        <span class="color">Limited</span>
+
+                        <div class="page">
+                            <div class="name">Jacket</div>
+                            <h5 class="font">Structured Blazer</h5>
+                            <div class="naira">₦42,000</div>
+                        </div>
+                        <button class="btn2">add to cart</button>
+                    </div>
+                </div>
+           </section>
+           <!-- cloth ends here -->
+
+
+           <!-- main shop start here -->\
+            <main class="shop" style="display: none;">
+                <div class="page" id="page-shop">
+                    <div class="shop-hero">
+                            <div><p class="section-label">Our Collection</p><h2 class="section-title">All <em>Products</em></h2></div>
+                        <div class="shop-filters">
+                            <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+                            <button class="filter-btn" onclick="filterProducts('dress',this)">Dresses</button>
+                            <button class="filter-btn" onclick="filterProducts('set',this)">Sets</button>
+                            <button class="filter-btn" onclick="filterProducts('top',this)">Tops</button>
+                            <button class="filter-btn" onclick="filterProducts('jacket',this)">Jackets</button>
+                            <button class="filter-btn" onclick="filterProducts('accessory',this)">Accessories</button>
+                        </div>
+                    </div>
+                    <div class="shop-grid" id="shopGrid"></div>
+                </div>
+
+
+                <div class="shop-cart">
+                    <div class="goods">
+                        <img src="images/floral midi dress.webp" alt="">
+                        <span class="label">Best Seller</span>
+
+                        <div class="figo">
+                            <div class="net">Dress</div>
+                            <h5 class="feet">Floral Midi Dress</h5>
+                            <div class="ogo">₦28,000 <span class="cancel">₦38,000</span></div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/linen co-ord set.webp" alt="">
+                        <span class="label">New Arrival</span>
+
+                        <div class="figo">
+                            <div class="net">Set</div>
+                            <h5 class="feet">Linen Co-ord Set</h5>
+                            <div class="ogo">₦35,000</div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/Puff sleeve blouse.jpg" alt="">
+                        <span class="label">Trending</span>
+
+                        <div class="figo">
+                            <div class="net">Top</div>
+                            <h5 class="feet">Puff Sleeve Blouse</h5>
+                            <div class="ogo">₦18,000 <span class="cancel">₦24,000</span></div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/White structured blazer.webp" alt="">
+                        <span class="label">Limited</span>
+
+                        <div class="figo">
+                            <div class="net">Jacket</div>
+                            <h5 class="feet">Structured Blazer</h5>
+                            <div class="ogo">₦45,000</div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/maxi dress.jpg" alt="">
+                        <span class="label">Best Seller</span>
+
+                        <div class="figo">
+                            <div class="net">Dress</div>
+                            <h5 class="feet">Wrap Maxi Dress</h5>
+                            <div class="ogo">₦32,000 <span class="cancel">₦40,000</span></div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/satin dress.jpg" alt="">
+                        <span class="label">New Arrival</span>
+
+                        <div class="figo">
+                            <div class="net">Set</div>
+                            <h5 class="feet">Satin Two-Piece</h5>
+                            <div class="ogo">₦38,000</div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/beaded evening top.jpg" alt="">
+                        <span class="label">Trending</span>
+
+                        <div class="figo">
+                            <div class="net">Top</div>
+                            <h5 class="feet">Beaded Evening Top</h5>
+                            <div class="ogo">₦22,000 <span class="cancel">₦28,000</span></div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+
+                    <div class="goods">
+                        <img src="images/oversized trench.jpg" alt="">
+                        <span class="label">New Arrival</span>
+
+                        <div class="figo">
+                            <div class="net">Jacket</div>
+                            <h5 class="feet">Oversized Trench</h5>
+                            <div class="ogo">₦55,000</div>
+                        </div>
+                        <button class="add">Add to Cart</button>
+                    </div>
+                </div>
+
+                <footer style="background:var(--espresso);padding:22px 80px;text-align:center"><p class="footer-copy" style="text-align:center">© 2026 URBANSTITCH</p></footer>
+            </main>
+            <!-- main ends here -->
+
+
+            <!-- details section -->
+             <section class="details-section" style="display: none;">
+                <div class="page" id="page-detail">
+                    <div class="detail-page">
+                        <div class="detail-layout">
+                            <div class="detail-img-panel" id="detailImg"></div>
+                            <div class="detail-info">
+                            <button class="back-btn" onclick="showPage('shop')">← Back to Shop</button>
+                            <p class="detail-category" id="detailCategory"></p>
+                            <h1 class="detail-name" id="detailName"></h1>
+                            <p class="detail-price" id="detailPrice"></p>
+                            <p class="detail-desc" id="detailDesc"></p>
+                            <p class="option-label">Select Size</p>
+                            <div class="size-btns">
+                            <button class="size-btn" onclick="selectSize(this)">XS</button>
+                            <button class="size-btn" onclick="selectSize(this)">S</button>
+                            <button class="size-btn selected" onclick="selectSize(this)">M</button>
+                            <button class="size-btn" onclick="selectSize(this)">L</button>
+                            <button class="size-btn" onclick="selectSize(this)">XL</button>
+                            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+                        </div>
+                            <p class="option-label">Select Color</p>
+                        <div class="color-btns">
+                            <div class="color-btn selected" style="background:#2E1A0E" onclick="selectColor(this)" title="Espresso"></div>
+                            <div class="color-btn" style="background:#B8935A" onclick="selectColor(this)" title="Caramel"></div>
+                            <div class="color-btn" style="background:#E8D5B7" onclick="selectColor(this)" title="Beige"></div>
+                            <div class="color-btn" style="background:#F5EFE6" onclick="selectColor(this)" title="Cream"></div>
+                            <div class="color-btn" style="background:#1A1A1A" onclick="selectColor(this)" title="Black"></div>
+                        </div>
+
+                        <div class="detail-actions">
+                            <button class="btn-primary" onclick="addCurrentToCart()">Add to Cart</button>
+                            <button class="btn-outline" onclick="showPage('booking')">Book Order Directly</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- details section ends here -->
+
+
+    
+    <!-- booking section -->
+     <section class="booking-section" style="display: none;">
+        <div class="page" id="page-booking">
+            <div class="booking-page">
+                <div style="margin-bottom:44px;text-align:center"><p class="section-label">Secure Your Style</p><h2 class="section-title">Book Your <em>Order</em></h2></div>
+                <div class="booking-layout">
+                    <div class="booking-form">
+                        <h3 class="form-title">Your Details</h3>
+                        <p class="form-subtitle">Fill in your info and we'll handle the rest</p>
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" id="bkFirst" placeholder="Amara"></div>
+                            <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" id="bkLast" placeholder="Okafor"></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" id="bkPhone" placeholder="+234 800 000 0000"></div>
+                        <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" id="bkEmail" placeholder="amara@email.com"></div>
+                        <div class="form-group"><label class="form-label">Delivery Address</label><textarea class="form-textarea" id="bkAddress" placeholder="Full address including street, city, and state"></textarea></div>
+                        
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">State</label><select class="form-select" id="bkState"><option>Lagos</option><option>Abuja</option><option>Kano</option><option>Rivers</option><option>Ogun</option><option>Oyo</option><option>Anambra</option><option>Enugu</option></select></div>
+                            <div class="form-group"><label class="form-label">Payment Method</label><select class="form-select" id="bkPayment"><option>Pay on Delivery</option><option>Bank Transfer</option><option>Paystack</option></select></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Additional Notes</label><textarea class="form-textarea" id="bkNotes" placeholder="Any special requests…" style="min-height:80px"></textarea></div>
+                        <button class="btn-primary" style="width:100%;padding:17px;margin-top:6px" onclick="submitOrder()">Place Order — ₦<span id="orderTotalBtn">0</span></button>
+                        <button class="whatsapp-btn" onclick="orderViaWhatsApp()">💬 Order via WhatsApp Instead</button>
+                    </div>
+                    <div class="order-summary">
+                        <h3 class="summary-title">Order Summary</h3>
+                        <div id="summaryItems"></div>
+                        <div class="summary-total"><span class="total-label">Total</span><span class="total-price">₦<span id="summaryTotal">0</span></span></div>
+                        <p style="font-size:11px;color:var(--sand);margin-top:14px;line-height:1.7;font-weight:300">🔒 Your order details are secure. We'll contact you to confirm within 2 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+            <!-- about section -->
+             <section class="about" style="display: none;">
+                <div class="page" id="page-about">
+                    <div class="about-hero">
+                        <div>
+                            <p class="section-label" style="color:var(--sand)">Our Story</p>
+                            <h2 class="about-title">Fashion That Tells<br>Your <em>Story</em></h2>
+                            <p class="about-text">URBANSTITCH was born from a simple belief — that every person deserves to feel beautiful, confident, and authentically themselves. We curate fashion that blends contemporary style with timeless elegance.</p><br>
+                            <p class="about-text">Founded in Lagos, Nigeria, we understand the unique taste and spirit of the modern African woman. Our collections honor that spirit — bold, beautiful, and unapologetically stylish.</p>
+                            <div style="margin-top:32px"><button class="btn-outline" style="border-color:var(--sand);color:var(--cream)" onclick="showPage('shop')">Shop the Collection</button></div>
+                        </div>
+                        <div class="about-img-ph"><img src="images/About image.webp" alt=""></div>
+                    </div>
+                    <div class="about-values">
+                        <p class="section-label">What We Stand For</p>
+                        <h2 class="section-title">Our <em>Values</em></h2>
+                        <div class="values-grid">
+                        <div class="value-card"><div class="value-num">01</div><h3 class="value-title">Quality First</h3><p class="value-text">We never compromise on quality. Every fabric, every stitch, every detail is reviewed to ensure you receive only the best.</p></div>
+                        <div class="value-card"><div class="value-num">02</div><h3 class="value-title">Inclusive Style</h3><p class="value-text">Fashion is for everyone. Our sizing, pricing, and selection celebrate diversity and make style accessible to all bodies.</p></div>
+                        <div class="value-card"><div class="value-num">03</div><h3 class="value-title">Customer Joy</h3><p class="value-text">Your smile when that package arrives is our greatest reward. We go above and beyond to make every experience memorable.</p></div>
+                    </div>
+                    <footer style="background:var(--espresso);padding:22px 80px;text-align:center"><p class="footer-copy" style="text-align:center">© 2026 URBANSTITCH</p></footer>
+                </div>
+             </section>
+             <!--about section ends here -->
+
+
+
+             <!-- contact section starts here -->
+    <section class="contact" style="display: none;">
+        <div class="page" id="page-contact">
+            <div class="contact-page">
+                        <div style="margin-bottom:52px"><p class="section-label">Get in Touch</p><h2 class="section-title">We'd Love to <em>Hear</em> From You</h2></div>
+                <div class="contact-layout">
+                        <div>
+                            <div class="contact-method" onclick="openWhatsApp()"><div class="contact-method-icon">💬</div><div><p class="contact-method-title">WhatsApp</p><p class="contact-method-val">+234 8027 6267 95</p></div></div>
+                            <div class="contact-method"><div class="contact-method-icon">✉️</div><div><p class="contact-method-title">Email</p><p class="contact-method-val">hello@urbanstitch.ng</p></div></div>
+                            <div class="contact-method"><div class="contact-method-icon">📍</div><div><p class="contact-method-title">Location</p><p class="contact-method-val">Lagos, Nigeria</p></div></div>
+                            <div class="contact-method"><div class="contact-method-icon">📸</div><div><p class="contact-method-title">Instagram</p><p class="contact-method-val">@urbanstitchfashion</p></div></div>
+                        </div>
+
+                        <div class="contact-form">
+                            <h3 class="form-title">Send a Message</h3>
+                            <p class="form-subtitle" style="margin-bottom:28px">We respond within 2 hours on business days</p>
+                            <div class="form-row">
+                            <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" placeholder="Your name"></div>
+                            <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" placeholder="+234…"></div>
+                        </div>
+
+                        <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input" placeholder="Order inquiry, sizing question…"></div>
+                        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us how we can help…" style="min-height:120px"></textarea></div>
+                        <button class="btn-primary" style="width:100%;padding:15px" onclick="alert('Message sent! We\'ll get back to you within 2 hours. ✅')">Send Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- contact section ends here -->
+
+
+
+    <!-- admin section starts here -->
+    <section class="admin-section" style="display: none;">
+        <div class="page" id="page-admin">
+            <div class="admin-page">
+                <div class="admin-header">
+                    <div><p>Admin Dashboard</p><h2>URBANSTITCH Control Panel</h2></div>
+                    <button class="btn-outline-light" onclick="showPage('home')">← Back to Site</button>
+                </div>
+
+                <div class="admin-content">
+                    <div class="admin-stats">
+                        <div class="stat-card"><p class="stat-label">Total Orders</p><p class="stat-value" id="statOrders">0</p></div>
+                        <div class="stat-card"><p class="stat-label">Revenue</p><p class="stat-value" id="statRevenue">₦0</p></div>
+                        <div class="stat-card"><p class="stat-label">Products</p><p class="stat-value" id="statProducts">0</p></div>
+                        <div class="stat-card"><p class="stat-label">Pending</p><p class="stat-value" id="statPending">0</p></div>
+                    </div>
+
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" onclick="switchTab('orders',this)">Orders</button>
+                        <button class="admin-tab" onclick="switchTab('products',this)">Products</button>
+                        <button class="admin-tab" onclick="switchTab('add',this)">Add Product</button>
+                    </div>
+
+                    <div class="admin-panel active" id="panel-orders">
+                        <p id="noOrders" style="text-align:center;padding:44px;color:var(--text-light);font-size:14px">No orders yet. They'll appear here when customers place orders.</p>
+                        <table class="orders-table" id="ordersTable" style="display:none">
+                        <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>State</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="ordersBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="admin-panel" id="panel-products">
+                        <table class="orders-table">
+                        <thead><tr><th>Icon</th><th>Name</th><th>Category</th><th>Price</th><th>Tag</th><th>Action</th></tr></thead>
+                        <tbody id="productsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="admin-panel" id="panel-add">
+                        <div class="add-product-form">
+                            <div class="form-group"><label class="form-label">Product Name</label><input type="text" class="form-input" id="apName" placeholder="Flowing Midi Dress"></div>
+                            <div class="form-group"><label class="form-label">Category</label><select class="form-select" id="apCategory"><option value="dress">Dress</option><option value="set">Set</option><option value="top">Top</option><option value="jacket">Jacket</option><option value="accessory">Accessory</option></select></div>
+                            <div class="form-group"><label class="form-label">Price (₦)</label><input type="number" class="form-input" id="apPrice" placeholder="25000"></div>
+                            <div class="form-group"><label class="form-label">Old Price (₦) — Optional</label><input type="number" class="form-input" id="apOldPrice" placeholder="35000"></div>
+                            <div class="form-group"><label class="form-label">Tag</label><select class="form-select" id="apTag"><option value="tag-new">New Arrival</option><option value="tag-bestseller">Best Seller</option><option value="tag-trending">Trending</option><option value="tag-limited">Limited Stock</option></select></div>
+                            <div class="form-group"><label class="form-label">Emoji Icon</label><input type="text" class="form-input" id="apIcon" placeholder="👗"></div>
+                            <div class="form-group" style="grid-column:1/-1"><label class="form-label">Description</label><textarea class="form-textarea" id="apDesc" placeholder="Product description…"></textarea></div>
+                            <div class="form-group" style="grid-column:1/-1"><label class="form-label">Background (CSS color/gradient)</label><input type="text" class="form-input" id="apBg" placeholder="linear-gradient(135deg,#E8D5B7,#8B6340)"></div>
+                            <div style="grid-column:1/-1"><button class="btn-primary" style="padding:14px 36px" onclick="addProduct()">Add Product</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- find this line in your HTML admin section and replace it -->
+        <thead class="head">
+            <tr class="row">
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>State</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+    </section>
+    <!-- admin section ends here -->
+
+
+
+    <!-- cart section starts here -->
+    <section class="cart-section">
+        <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+            <div class="cart-drawer" id="cartDrawer">
+                <div class="cart-head">
+                <h3 class="cart-head-title">Your Cart</h3>
+                <button class="cart-close" onclick="closeCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-foot" id="cartFoot" style="display:none">
+                <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-val">₦<span id="cartTotal">0</span></span></div>
+                <button class="btn-primary" style="width:100%;padding:15px;margin-bottom:10px" onclick="closeCart();showPage('booking')">Book This Order</button>
+                <button class="btn-outline" style="width:100%;padding:15px" onclick="closeCart();showPage('shop')">Continue Shopping</button>
+            </div>
+        </div>
+    </section>
+    <!-- cart section ends here -->
+
+
+
+    <!-- success modal -->
+        <div class="modal" style="display: none;">
+  
+            <div class="corner-accent"></div>
+
+            <div class="modal-icon">✅</div>
+            <h2 class="modal-title">Order Placed!</h2>
+            <p class="modal-text">Thank you! Your order has been received. We'll contact you within 2 hours to confirm delivery details.</p>
+            <button class="btn-primary" style="width:100%;padding:15px" onclick="closeModal()">Continue Shopping</button>
+
+            <div class="modal-trust">
+                <div class="modal-trust-item">
+                    <span class="modal-trust-icon">🔒</span>
+                    <span class="modal-trust-text">Secure</span>
+                </div>
+
+                <div class="modal-trust-item">
+                    <span class="modal-trust-icon">🚀</span>
+                    <span class="modal-trust-text">Fast Delivery</span>
+                </div>
+
+                <div class="modal-trust-item">
+                    <span class="modal-trust-icon">💬</span>
+                    <span class="modal-trust-text">2hr Confirm</span>
+                </div>
+            </div>
+        </div>
+
+
+           <!-- UrbanStitch section starts here -->
+            <section class="why">
+                <div class="urban">Why UrbanStitch</div>
+                <h2 class="section-title">We Dress You <em>Different</em></h2>
+                
+                <div class="why-grid">
+                    <div class="why-item"><div class="why-icon">🚀</div><h3 class="why-title">Fast Delivery</h3><p class="why-desc">We deliver to your doorstep quickly and safely. No stress, no delays — your fashion arrives when you need it.</p></div>
+                    <div class="why-item"><div class="why-icon">🧵</div><h3 class="why-title">Quality Materials</h3><p class="why-desc">Every piece is crafted with premium fabrics selected for comfort, durability, and that luxurious feel you deserve.</p></div>
+                    <div class="why-item"><div class="why-icon">💎</div><h3 class="why-title">Affordable Prices</h3><p class="why-desc">Luxury doesn't have to cost a fortune. We make high-end fashion accessible to every style-conscious shopper.</p></div>
+                </div>
+            </section>
+            <!-- UrbanStitch section ends here -->
+
+
+            <!-- easy section starts here -->
+             <section class="how">
+                <div class="easy">Simple & Easy</div>
+                <h2 class="section-title">How Ordering <em>Works</em></h2>
+    
+                <div class="steps">
+                    <div class="step"><div class="step-num">1</div><p class="step-title">Browse Items</p><p class="step-desc">Explore our collections and find your perfect style</p></div>
+                    <div class="step"><div class="step-num">2</div><p class="step-title">Add to Cart</p><p class="step-desc">Select size, color and add items to your cart</p></div>
+                    <div class="step"><div class="step-num">3</div><p class="step-title">Book Order</p><p class="step-desc">Click "Book Order" when you're ready to checkout</p></div>
+                    <div class="step"><div class="step-num">4</div><p class="step-title">Fill Details</p><p class="step-desc">Enter your name, address and delivery info</p></div>
+                    <div class="step"><div class="step-num">5</div><p class="step-title">We Deliver!</p><p class="step-desc">Your order is confirmed and on its way to you</p></div>
+                </div>
+             </section>
+             <!-- easy section ends here -->
+
+
+             <!-- review section starts here -->
+              <section class="reviews">
+                <div class="say">What They Say</div>
+                <h2 class="custom">Customer <em>Reviews</em></h2>
+
+                <div class="reviews-grid">
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I ordered a dress from URBANSTITCH and I was blown away by the quality. It arrived fast and fitted perfectly!"</p><p class="review-author">— Amara Okafor, Lagos</p></div>
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The fabrics feel so premium. I've bought from many stores but URBANSTITCH is a different experience entirely."</p><p class="review-author">— Chisom Eze, Abuja</p></div>
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Affordable, fast, and beautiful. The booking process was so smooth. Will definitely order again!"</p><p class="review-author">— Toluwalase Adeyemi, Ibadan</p></div>
+                </div>
+              </section>
+              <!-- Review section ends here -->
+
+
+              <!-- Order article starts here -->
+               <article class="order">
+                <div class="quick">Don't Wait</div>
+                <h2 class="final-cta-title">Order Your Favorite<br>Outfit <em>Today</em></h2>
+                <p class="final-cta-sub">Limited stock available. Secure your pieces before they're gone.</p>
+                
+                <div class="cta-btns">
+                    <button class="btn-gold" onclick="showPage('shop')">Shop Now</button>
+                    <button class="btn-outline-light" onclick="showPage('booking')">Book Your Order</button>
+                </div>
+               </article>
+               <!-- article ends here -->
+
+
+               <!-- footer starts here -->
+                <footer class="footer-section">
+                    <div class="guide">
+                        <div class="bulb">
+                            <div class="nav-logo" onclick="showPage('home')">UrbanStitch</div>
+                            <p class="clear">Modern fashion that fits your style. We curate premium clothing for those who believe in dressing well, living well</p>
+                            <a href=""><i class="fab fa-instagram"></i></a>
+                            <a href=""><i class="fab fa-facebook"></i></a>
+                            <a href=""><i class="fab fa-twitter"></i></a>
+                            <a href=""><i class="fab fa-tiktok"></i></a>
+                        </div>
+
+                        <div class="bulb">
+                            <h4 class="colon">Shop</h4>
+                            <li><a href="">New Arrivals</a></li>
+                            <li><a href="">Best Seller</a></li>
+                            <li><a href="">Dresses</a></li>
+                            <li><a href="">Sets</a></li>
+                            <li><a href="">Accessories</a></li>
+                        </div>
+
+                        <div class="bulb">
+                            <h4 class="colon">Company</h4>
+                            <li><a href="">Contact</a></li>
+                            <li><a href="">About Us</a></li>
+                            <li><a href="">Delivery Info</a></li>
+                            <li><a href="">Returns Policy</a></li>
+                        </div>
+
+                        <div class="bulb">
+                            <h4 class="colon">Contact</h4>
+                            <li><a href="https://wa.me/2348027626795">+2348027626795</a></li>
+                            <li><a href="">hello@urbanstitch.ng</a></li>
+                            <li><a href="">Lagos, Nigeria</a></li>
+                            <li><a href="https://wa.me/2348027626795">Chat on WhatsApp</a></li>
+                        </div>
+                    </div>
+
+                    <div class="charge">
+                        <p class="text">&copy; <span id="year"></span>2026 URBANSTITCH. All rights reserved</p>
+                    </div>
+                </footer>
+               
+    
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
